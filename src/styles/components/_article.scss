@@ -48,7 +48,6 @@
     width: 18px;
     height: 18px;
     color: $color-accent;
-    transition: transform 0.25s ease;
   }
 
   &__img {
@@ -60,13 +59,6 @@
     object-position: center;
   }
 
-  &.is-open &__text--extra {
-    display: block;
-  }
-
-  &.is-open &__more-icon {
-    transform: rotate(180deg);
-  }
 
   @include tablet {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
