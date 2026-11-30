@@ -1,4 +1,10 @@
 import 'normalize.css'
+
+import Swiper from 'swiper'
+import { Pagination } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
+
 import '../styles/main.scss'
 
 const tabs = document.querySelectorAll('.tabs__btn')
@@ -48,4 +54,43 @@ languageButtons.forEach((button) => {
       language.setAttribute('aria-pressed', String(isActive))
     })
   })
+})
+
+
+let brandsSwiper = null
+
+function checkBrandsSlider() {
+  const isMobile = window.matchMedia('(max-width: 767px)').matches
+
+
+  if (isMobile && !brandsSwiper) {
+    brandsSwiper = new Swiper('.swiper', {
+      modules: [Pagination],
+      slidesPerView: 'auto',
+      spaceBetween: 16,
+      observer: true,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+        type: 'bullets',
+      },
+    })
+  }
+
+  if (!isMobile && brandsSwiper) {
+    brandsSwiper.destroy(true, true)
+    brandsSwiper = null
+  }
+}
+
+checkBrandsSlider()
+window.addEventListener('resize', checkBrandsSlider)
+
+const brands = document.querySelector('.brands')
+const brandsMore = document.querySelector('.brands__more')
+
+brandsMore.addEventListener('click', () => {
+  const isOpen = brands.classList.toggle('is-open')
+  brandsMore.setAttribute('aria-expanded', String(isOpen))
+  brandsMore.querySelector('span').textContent = isOpen ? 'Скрыть' : 'Показать все'
 })
