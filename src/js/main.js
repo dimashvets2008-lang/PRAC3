@@ -52,6 +52,15 @@ burgerBtn.addEventListener('click', () => {
 
 closeMenuBtn.addEventListener('click', () => setMenuOpen(false))
 
+// Клик по затемнённому фону (мимо меню) закрывает меню
+document.addEventListener('click', (event) => {
+  const isOutside = !mobileMenu.contains(event.target) && !burgerBtn.contains(event.target)
+
+  if (mobileMenu.classList.contains('active') && isOutside) {
+    setMenuOpen(false)
+  }
+})
+
 // Клик по пункту меню: полоска и серый цвет текста переезжают на него
 const menuLinks = mobileMenu.querySelectorAll('.mobile-menu__links a')
 
