@@ -9,6 +9,20 @@ import '../styles/main.scss'
 
 const tabs = document.querySelectorAll('.tabs__btn')
 
+// Клик по вкладке: обводка переходит на неё, и вкладка подъезжает в видимую область
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    tabs.forEach((item) => {
+      item.classList.remove('tabs__btn--active')
+      item.setAttribute('aria-selected', 'false')
+    })
+
+    tab.classList.add('tabs__btn--active')
+    tab.setAttribute('aria-selected', 'true')
+    tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+  })
+})
+
 const article = document.querySelector('.article')
 const more = document.querySelector('.article__more')
 
@@ -38,10 +52,19 @@ burgerBtn.addEventListener('click', () => {
 
 closeMenuBtn.addEventListener('click', () => setMenuOpen(false))
 
-mobileMenu.addEventListener('click', (event) => {
-  if (event.target.closest('.mobile-menu__links a')) {
-    setMenuOpen(false)
-  }
+// Клик по пункту меню: полоска и серый цвет текста переезжают на него
+const menuLinks = mobileMenu.querySelectorAll('.mobile-menu__links a')
+
+menuLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    menuLinks.forEach((item) => {
+      item.classList.remove('is-active')
+      item.removeAttribute('aria-current')
+    })
+
+    link.classList.add('is-active')
+    link.setAttribute('aria-current', 'page')
+  })
 })
 
 const languageButtons = mobileMenu.querySelectorAll('.mobile-menu__languages button')
