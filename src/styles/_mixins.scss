@@ -11,9 +11,3 @@
     @content;
   }
 }
-
-@mixin tablet-only {
-  @media (min-width: $breakpoint-tablet) and (max-width: #{$breakpoint-desktop - 1}) {
-    @content;
-  }
-}

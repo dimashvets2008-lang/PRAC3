@@ -167,6 +167,20 @@
     }
   }
 
+  @include desktop {
+    left: 0;
+    width: $menu-width;
+    overflow-y: auto;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+
+    &__close {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
@@ -175,12 +189,21 @@
 body.menu-open {
   overflow: hidden;
 
-  // светлая «завеса» поверх страницы, пока меню открыто
   &::after {
     content: "";
     position: fixed;
     z-index: 20;
     inset: 0;
     background: rgba(255, 255, 255, 0.85);
+  }
+}
+
+@include desktop {
+  body.menu-open {
+    overflow: visible;
+
+    &::after {
+      display: none;
+    }
   }
 }

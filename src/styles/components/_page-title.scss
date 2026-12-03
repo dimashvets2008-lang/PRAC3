@@ -4,9 +4,20 @@
 .hero {
   padding: 28px 0 48px;
 
+  @include desktop {
+    padding-top: 42px;
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
   &__title {
     position: relative;
-    margin: 0 0 24px;
+    margin: 0;
     font-size: 1.625rem;
     font-weight: 700;
     line-height: 40px;
@@ -15,7 +26,7 @@
       content: "";
       position: absolute;
       top: 0;
-      left: -17px;
+      left: -16px;
       width: 4px;
       height: 40px;
       border-radius: 0 16px 16px 0;
@@ -24,6 +35,39 @@
 
     @include tablet {
       font-size: 1.875rem;
+
+      &::before {
+        left: -24px;
+      }
     }
+
+    @include desktop {
+      &::before {
+        left: -32px;
+      }
+    }
+  }
+
+  &__service {
+    display: none;
+
+    @include desktop {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+  }
+
+  &__service-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__service-text {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 24px;
   }
 }

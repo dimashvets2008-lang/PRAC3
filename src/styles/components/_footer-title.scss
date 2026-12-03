@@ -1,0 +1,52 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.footer {
+  border-top: 2px solid rgba(62, 230, 200, 0.15);
+  background-color: $color-bg-light;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-block: 32px;
+    text-align: center;
+
+    @include tablet {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  &__copyright,
+  &__policy,
+  &__info {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 16px;
+    color: $color-title;
+  }
+
+  &__copyright p {
+    margin: 0;
+  }
+
+  &__policy {
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $color-pink;
+    }
+  }
+
+  &__info {
+    @include tablet {
+      max-width: 330px;
+      text-align: right;
+    }
+  }
+}

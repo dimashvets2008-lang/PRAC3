@@ -9,7 +9,6 @@ import '../styles/main.scss'
 
 const tabs = document.querySelectorAll('.tabs__btn')
 
-// Клик по вкладке: обводка переходит на неё, и вкладка подъезжает в видимую область
 tabs.forEach((tab) => {
   tab.addEventListener('click', () => {
     tabs.forEach((item) => {
@@ -42,7 +41,6 @@ const closeMenuBtn = mobileMenu.querySelector('.mobile-menu__close')
 function setMenuOpen(isOpen) {
   mobileMenu.classList.toggle('active', isOpen)
   burgerBtn.setAttribute('aria-expanded', String(isOpen))
-  mobileMenu.setAttribute('aria-hidden', String(!isOpen))
   document.body.classList.toggle('menu-open', isOpen)
 }
 
@@ -52,7 +50,7 @@ burgerBtn.addEventListener('click', () => {
 
 closeMenuBtn.addEventListener('click', () => setMenuOpen(false))
 
-// Клик по затемнённому фону (мимо меню) закрывает меню
+
 document.addEventListener('click', (event) => {
   const isOutside = !mobileMenu.contains(event.target) && !burgerBtn.contains(event.target)
 
@@ -61,7 +59,7 @@ document.addEventListener('click', (event) => {
   }
 })
 
-// Клик по пункту меню: полоска и серый цвет текста переезжают на него
+
 const menuLinks = mobileMenu.querySelectorAll('.mobile-menu__links a')
 
 menuLinks.forEach((link) => {
@@ -89,40 +87,71 @@ languageButtons.forEach((button) => {
 })
 
 
-let brandsSwiper = null
+const createSlider = (selector, pagination, breakpoint) =>
+  new Swiper(selector, {
+    modules: [Pagination],
+    slidesPerView: 'auto',
+    spaceBetween: 16,
+    observer: true,
+    breakpoints: {
+      [breakpoint]: { enabled: false },
+    },
+    pagination: {
+      el: pagination,
+      clickable: true,
+      type: 'bullets',
+    },
+  })
 
-function checkBrandsSlider() {
-  const isMobile = window.matchMedia('(max-width: 767px)').matches
+createSlider('.brands__swiper', '.brands__pagination', 768)
+createSlider('.devices__swiper', '.devices__pagination', 768)
+createSlider('.prices__swiper', '.prices__pagination', 768)
+
+document.querySelectorAll('.more-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const wrapper = btn.closest('section').querySelector('.swiper-wrapper')
+    const text = btn.querySelector('.more-btn__text')
+    const isOpen = wrapper.classList.toggle('swiper-wrapper-open')
+
+    btn.setAttribute('aria-expanded', String(isOpen))
+    text.textContent = isOpen ? 'Скрыть' : 'Показать все'
+  })
+})
 
 
-  if (isMobile && !brandsSwiper) {
-    brandsSwiper = new Swiper('.swiper', {
-      modules: [Pagination],
-      slidesPerView: 'auto',
-      spaceBetween: 16,
-      observer: true,
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-        type: 'bullets',
-      },
-    })
-  }
+const modals = document.querySelectorAll('.modal')
 
-  if (!isMobile && brandsSwiper) {
-    brandsSwiper.destroy(true, true)
-    brandsSwiper = null
-  }
+const openModal = (name) => {
+  const modal = document.querySelector(`.modal[data-modal="${name}"]`)
+  modal.classList.add('modal--active')
+  document.body.classList.add('no-scroll')
 }
 
-checkBrandsSlider()
-window.addEventListener('resize', checkBrandsSlider)
+const closeModal = () => {
+  modals.forEach((modal) => modal.classList.remove('modal--active'))
+  document.body.classList.remove('no-scroll')
+}
 
-const brands = document.querySelector('.brands')
-const brandsMore = document.querySelector('.brands__more')
+document.querySelectorAll('[data-modal-open]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    setMenuOpen(false)
+    openModal(btn.dataset.modalOpen)
+  })
+})
 
-brandsMore.addEventListener('click', () => {
-  const isOpen = brands.classList.toggle('is-open')
-  brandsMore.setAttribute('aria-expanded', String(isOpen))
-  brandsMore.querySelector('span').textContent = isOpen ? 'Скрыть' : 'Показать все'
+
+document.querySelectorAll('[data-modal-close]').forEach((btn) => {
+  btn.addEventListener('click', closeModal)
+})
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeModal()
+})
+
+document.querySelectorAll('.modal__form').forEach((form) => {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    form.reset()
+    closeModal()
+  })
 })

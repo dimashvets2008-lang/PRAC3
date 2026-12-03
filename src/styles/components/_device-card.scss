@@ -1,0 +1,101 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.services-devices {
+  padding-bottom: 16px;
+
+  @include desktop {
+    padding-bottom: 48px;
+  }
+}
+
+.devices__swiper {
+  margin-top: 16px;
+
+  @include desktop {
+    margin-top: 24px;
+  }
+}
+
+.devices__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include tablet {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    transform: none !important;
+
+    &:not(.swiper-wrapper-open) .device-card:nth-child(n + 4) {
+      display: none;
+    }
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+
+    &:not(.swiper-wrapper-open) {
+      .device-card:nth-child(n + 4) {
+        display: block;
+      }
+
+      .device-card:nth-child(n + 5) {
+        display: none;
+      }
+    }
+  }
+}
+
+.device-card {
+  position: relative;
+  width: 240px;
+  height: 160px;
+  padding: 16px;
+  border: 1px solid $color-line;
+  border-radius: 8px;
+  background-color: $color-bg;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 8px 20px rgba(27, 28, 33, 0.08);
+  }
+
+  @include tablet {
+    width: auto;
+    margin-right: 0 !important;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 24px;
+    color: $color-text;
+  }
+
+  &__btn {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.2s;
+    }
+
+    &:hover img {
+      transform: translateX(2px);
+    }
+  }
+}

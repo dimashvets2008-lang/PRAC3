@@ -1,4 +1,26 @@
 @use "variables" as *;
+@use "mixins" as *;
+
+@font-face {
+  font-family: "TT Lakes";
+  src: url("/src/assets/fonts/TTLakes-Regular.ttf");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "TT Lakes";
+  src: url("/src/assets/fonts/TTLakes-Medium.ttf");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "TT Lakes";
+  src: url("/src/assets/fonts/TTLakes-Bold.ttf");
+  font-style: normal;
+  font-weight: 700;
+}
 
 *,
 *::before,
@@ -11,6 +33,24 @@ body {
   background: $color-bg-gray;
   font-family: $font-main;
   color: $color-text;
+
+  @include desktop {
+    padding-left: $menu-width;
+  }
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+main {
+  background-color: $color-bg-light;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
 }
 
 img {
@@ -18,7 +58,16 @@ img {
 }
 
 .container {
-  max-width: $container-width;
-  padding: 0 $container-padding;
+  width: 100%;
+  max-width: $breakpoint-desktop;
   margin: 0 auto;
+  padding-inline: $container-padding;
+
+  @include tablet {
+    padding-inline: 24px;
+  }
+
+  @include desktop {
+    padding-inline: 32px;
+  }
 }

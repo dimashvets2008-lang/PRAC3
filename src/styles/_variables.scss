@@ -8,12 +8,16 @@ $color-bg-light: #f8f8f8;
 $color-title: #7e7e82;
 $color-dot: #dddddd;
 $color-dot-active: #b5b6bc;
+$color-pink: #ff3e79;
+$color-pink-hover: #ff6b96;
+$color-pink-active: #e02e66;
 
-$font-main: "Roboto", Arial, sans-serif;
+$font-main: "TT Lakes", "Roboto", Arial, sans-serif;
 
-$container-width: 1200px;
+$container-width: 1440px;
 $container-padding: 16px;
+$menu-width: 320px;
 
-$breakpoint-tablet: 768px;
-$breakpoint-desktop: 1120px;
 $breakpoint-mobile: 320px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1440px;

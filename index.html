@@ -24,12 +24,12 @@
 
         <div class="header__actions">
           <div class="header__contacts">
-            <a class="icon-button" href="tel:+79149999999" aria-label="Позвонить">
+            <button class="icon-button" type="button" data-modal-open="call" aria-label="Заказать звонок">
               <img src="/src/assets/svg/call.svg" alt="" width="40" height="40" />
-            </a>
-            <a class="icon-button" href="#" aria-label="Написать сообщение">
+            </button>
+            <button class="icon-button" type="button" data-modal-open="feedback" aria-label="Обратная связь">
               <img src="/src/assets/svg/chat.svg" alt="" width="40" height="40" />
-            </a>
+            </button>
             <a class="icon-button" href="#" aria-label="Профиль">
               <img src="/src/assets/svg/profile.svg" alt="" width="40" height="40" />
             </a>
@@ -49,7 +49,7 @@
       </div>
     </header>
 
-    <aside class="mobile-menu" id="mobile-menu" aria-label="Главное меню" aria-hidden="true">
+    <aside class="mobile-menu" id="mobile-menu" aria-label="Главное меню">
       <div class="mobile-menu__header">
         <button class="mobile-menu__close" type="button" aria-label="Закрыть меню">
           <img src="/src/assets/svg/close.svg" alt="" />
@@ -77,12 +77,12 @@
 
       <div class="mobile-menu__footer" id="contacts">
         <div class="mobile-menu__contacts">
-          <a class="mobile-menu__contact" href="tel:+78008908900" aria-label="Позвонить">
+          <button class="mobile-menu__contact" type="button" data-modal-open="call" aria-label="Заказать звонок">
             <img src="/src/assets/svg/call.svg" alt="" />
-          </a>
-          <a class="mobile-menu__contact" href="mailto:mail@cps.com" aria-label="Написать сообщение">
+          </button>
+          <button class="mobile-menu__contact" type="button" data-modal-open="feedback" aria-label="Обратная связь">
             <img src="/src/assets/svg/chat.svg" alt="" />
-          </a>
+          </button>
           <a class="mobile-menu__contact" href="#profile" aria-label="Профиль">
             <img src="/src/assets/svg/profile.svg" alt="" />
           </a>
@@ -100,7 +100,24 @@
     <main>
       <section class="hero">
         <div class="container">
-          <h1 class="hero__title">Услуги и сервисы</h1>
+          <div class="hero__head">
+            <h1 class="hero__title">Услуги и сервисы</h1>
+
+            <div class="hero__service">
+              <div class="hero__service-item">
+                <p class="hero__service-text">Оставить заявку</p>
+                <a class="icon-button" href="#" aria-label="Оставить заявку">
+                  <img src="/src/assets/svg/repair.svg" alt="" width="40" height="40" />
+                </a>
+              </div>
+              <div class="hero__service-item">
+                <p class="hero__service-text">Статус ремонта</p>
+                <a class="icon-button" href="#" aria-label="Статус ремонта">
+                  <img src="/src/assets/svg/checkstatus.svg" alt="" width="40" height="40" />
+                </a>
+              </div>
+            </div>
+          </div>
 
           <div class="tabs" role="tablist">
             <button class="tabs__btn tabs__btn--active" type="button" role="tab">
@@ -140,96 +157,360 @@
         </div>
       </section>
 
-      <section class="brands">
-        <div class="brands__head">
-          <div class="container brands__inner">
-            <h2 class="brands__title">Ремонт техники различных брендов</h2>
+      <section class="services-brands">
+        <div class="section-header">
+          <div class="container">
+            <h2 class="section-header__title">Ремонт техники различных брендов</h2>
           </div>
         </div>
+        <div class="container">
+          <div class="swiper brands__swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/lenovo.svg" alt="Lenovo" class="card__logo" width="108" height="32" />
+                <button class="card__btn" type="button" aria-label="Lenovo">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/samsung.svg" alt="Samsung" class="card__logo" width="116" height="39" />
+                <button class="card__btn" type="button" aria-label="Samsung">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/apple.svg" alt="Apple" class="card__logo" width="44" height="44" />
+                <button class="card__btn" type="button" aria-label="Apple">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/viewsonic.svg" alt="ViewSonic" class="card__logo" width="128" height="21" />
+                <button class="card__btn" type="button" aria-label="ViewSonic">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/bosch.svg" alt="Bosch" class="card__logo" width="128" height="29" />
+                <button class="card__btn" type="button" aria-label="Bosch">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/hp.svg" alt="HP" class="card__logo" width="52" height="52" />
+                <button class="card__btn" type="button" aria-label="HP">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/acer.svg" alt="Acer" class="card__logo" width="94" height="24" />
+                <button class="card__btn" type="button" aria-label="Acer">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/sony.svg" alt="Sony" class="card__logo" width="128" height="26" />
+                <button class="card__btn" type="button" aria-label="Sony">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/lenovo.svg" alt="Lenovo" class="card__logo" width="108" height="32" />
+                <button class="card__btn" type="button" aria-label="Lenovo">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/samsung.svg" alt="Samsung" class="card__logo" width="116" height="39" />
+                <button class="card__btn" type="button" aria-label="Samsung">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+              <div class="swiper-slide card">
+                <img src="/src/assets/svg/brands/apple.svg" alt="Apple" class="card__logo" width="44" height="44" />
+                <button class="card__btn" type="button" aria-label="Apple">
+                  <img src="/src/assets/svg/go.svg" alt="" class="card__go" />
+                </button>
+              </div>
+            </div>
+            <button class="more-btn" type="button" aria-expanded="false">
+              <img src="/src/assets/svg/expand.svg" alt="" />
+              <span class="more-btn__text">Показать все</span>
+            </button>
+            <div class="swiper-pagination brands__pagination"></div>
+          </div>
+        </div>
+      </section>
 
-        <div class="container brands__inner brands__body">
-          <div class="swiper brands__slider">
-            <ul class="swiper-wrapper brands__list">
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/lenovo.svg" alt="Lenovo" width="108" height="32" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
+      <section class="services-devices">
+        <div class="section-header">
+          <div class="container">
+            <h2 class="section-header__title">Ремонт различных видов техники</h2>
+          </div>
+        </div>
+        <div class="container">
+          <div class="swiper devices__swiper">
+            <ul class="swiper-wrapper devices__list">
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт ноутбуков</h3>
+                <button class="device-card__btn" type="button" aria-label="Ремонт ноутбуков">
+                  <img src="/src/assets/svg/go.svg" alt="" />
+                </button>
               </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/samsung.svg" alt="Samsung" width="116" height="39" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт планшетов</h3>
+                <button class="device-card__btn" type="button" aria-label="Ремонт планшетов">
+                  <img src="/src/assets/svg/go.svg" alt="" />
+                </button>
               </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/apple.svg" alt="Apple" width="44" height="44" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт ПК</h3>
+                <button class="device-card__btn" type="button" aria-label="Ремонт ПК">
+                  <img src="/src/assets/svg/go.svg" alt="" />
+                </button>
               </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/viewsonic.svg" alt="ViewSonic" width="128" height="21" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт мониторов</h3>
+                <button class="device-card__btn" type="button" aria-label="Ремонт мониторов">
+                  <img src="/src/assets/svg/go.svg" alt="" />
+                </button>
               </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/bosch.svg" alt="Bosch" width="128" height="29" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт смартфонов</h3>
+                <button class="device-card__btn" type="button" aria-label="Ремонт смартфонов">
+                  <img src="/src/assets/svg/go.svg" alt="" />
+                </button>
               </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/hp.svg" alt="HP" width="52" height="52" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт принтеров</h3>
+                <button class="device-card__btn" type="button" aria-label="Ремонт принтеров">
+                  <img src="/src/assets/svg/go.svg" alt="" />
+                </button>
               </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/acer.svg" alt="Acer" width="94" height="24" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт телевизоров</h3>
+                <button class="device-card__btn" type="button" aria-label="Ремонт телевизоров">
+                  <img src="/src/assets/svg/go.svg" alt="" />
+                </button>
               </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/sony.svg" alt="Sony" width="128" height="26" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт моноблоков</h3>
+                <button class="device-card__btn" type="button" aria-label="Ремонт моноблоков">
+                  <img src="/src/assets/svg/go.svg" alt="" />
+                </button>
               </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/lenovo.svg" alt="Lenovo" width="108" height="32" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
-              </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/samsung.svg" alt="Samsung" width="116" height="39" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
-              </li>
-              <li class="swiper-slide brands__item">
-                <a class="brands__card" href="#">
-                  <img src="/src/assets/svg/brands/apple.svg" alt="Apple" width="44" height="44" />
-                  <img class="brands__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
-                </a>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт серверов</h3>
+                <button class="device-card__btn" type="button" aria-label="Ремонт серверов">
+                  <img src="/src/assets/svg/go.svg" alt="" />
+                </button>
               </li>
             </ul>
-            <div class="swiper-pagination"></div>
+            <button class="more-btn" type="button" aria-expanded="false">
+              <img src="/src/assets/svg/expand.svg" alt="" />
+              <span class="more-btn__text">Показать все</span>
+            </button>
+            <div class="swiper-pagination devices__pagination"></div>
           </div>
+        </div>
+      </section>
 
-          <button class="brands__more" type="button" aria-expanded="false">
-            <svg class="brands__more-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
-              <path d="M3 4.5L9 9.5L15 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M3 9.5L9 14.5L15 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Показать все</span>
-          </button>
+      <section class="services-prices">
+        <div class="section-header">
+          <div class="container">
+            <h2 class="section-header__title">Цены на услуги</h2>
+          </div>
+        </div>
+        <div class="container">
+          <div class="prices">
+            <div class="prices__head">
+              <span class="prices__head-col">Ремонтные услуги</span>
+              <span class="prices__head-col">Цена</span>
+              <span class="prices__head-col">Срок</span>
+            </div>
+
+            <div class="swiper prices__swiper">
+              <ul class="swiper-wrapper prices__list">
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">Диагностика</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">Бесплатно</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30 мин</span>
+                  </div>
+                  <button class="prices__btn" type="button" data-modal-open="call">
+                    <span>Заказать</span>
+                    <img src="/src/assets/svg/goside.svg" alt="" />
+                  </button>
+                </li>
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">Замена дисплея</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">1 000 ₽</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30-120 мин</span>
+                  </div>
+                  <button class="prices__btn" type="button" data-modal-open="call">
+                    <span>Заказать</span>
+                    <img src="/src/assets/svg/goside.svg" alt="" />
+                  </button>
+                </li>
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">Замена полифонического динамика</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">1 000 ₽</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30-120 мин</span>
+                  </div>
+                  <button class="prices__btn" type="button" data-modal-open="call">
+                    <span>Заказать</span>
+                    <img src="/src/assets/svg/goside.svg" alt="" />
+                  </button>
+                </li>
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">Тестирование с выдачей технического заключения</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">1 000 ₽</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30-120 мин</span>
+                  </div>
+                  <button class="prices__btn" type="button" data-modal-open="call">
+                    <span>Заказать</span>
+                    <img src="/src/assets/svg/goside.svg" alt="" />
+                  </button>
+                </li>
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">Замена программного обеспечения</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">1 000 ₽</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30-120 мин</span>
+                  </div>
+                  <button class="prices__btn" type="button" data-modal-open="call">
+                    <span>Заказать</span>
+                    <img src="/src/assets/svg/goside.svg" alt="" />
+                  </button>
+                </li>
+              </ul>
+              <div class="swiper-pagination prices__pagination"></div>
+            </div>
+
+            <div class="prices__note">
+              <p class="prices__note-text">
+                Все цены указаны с учетом НДС. Стоимость ремонта указана на единичную услугу.
+                Для получения коммерческого предложения на постоянное обслуживание, оставьте заявку.
+              </p>
+              <a href="#" class="prices__link">
+                Получить коммерческое предложение
+                <img src="/src/assets/svg/more.svg" alt="" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__copyright">
+          <p>© 2026 CPS</p>
+          <p>Разработано командой Apesong</p>
+        </div>
+        <a href="#" class="footer__policy">Политика конфиденциальности</a>
+        <p class="footer__info">
+          Информация, размещенная на данной странице, не является публичной офертой
+        </p>
+      </div>
+    </footer>
+
+    <div class="modal" data-modal="call" role="dialog" aria-modal="true" aria-labelledby="modal-call-title">
+      <div class="modal__overlay" data-modal-close></div>
+
+      <div class="modal__panel">
+        <button class="modal__close icon-button" type="button" aria-label="Закрыть" data-modal-close>
+          <img src="/src/assets/svg/close.svg" alt="" width="40" height="40" />
+        </button>
+
+        <h2 class="modal__title" id="modal-call-title">Заказать звонок</h2>
+
+        <form class="modal__form">
+          <input class="modal__input" type="tel" name="phone" placeholder="Телефон" aria-label="Телефон" required />
+
+          <p class="modal__note">
+            Нажимая “отправить”, вы даете согласие на
+            <a href="#" class="modal__note-link">обработку персональных данных</a>
+            и соглашаетесь с нашей
+            <a href="#" class="modal__note-link">политикой конфиденциальности</a>
+          </p>
+
+          <button class="modal__submit" type="submit">
+            Отправить
+            <img src="/src/assets/svg/goside.svg" alt="" />
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" data-modal="feedback" role="dialog" aria-modal="true" aria-labelledby="modal-feedback-title">
+      <div class="modal__overlay" data-modal-close></div>
+
+      <div class="modal__panel">
+        <button class="modal__close icon-button" type="button" aria-label="Закрыть" data-modal-close>
+          <img src="/src/assets/svg/close.svg" alt="" width="40" height="40" />
+        </button>
+
+        <h2 class="modal__title" id="modal-feedback-title">Обратная связь</h2>
+
+        <form class="modal__form">
+          <input class="modal__input" type="text" name="name" placeholder="Имя" aria-label="Имя" required />
+          <input class="modal__input" type="tel" name="phone" placeholder="Телефон" aria-label="Телефон" required />
+          <input class="modal__input" type="email" name="email" placeholder="Электронная почта" aria-label="Электронная почта" required />
+          <textarea class="modal__textarea" name="message" placeholder="Сообщение" aria-label="Сообщение" required></textarea>
+
+          <p class="modal__note">
+            Нажимая “отправить”, вы даете согласие на
+            <a href="#" class="modal__note-link">обработку персональных данных</a>
+            и соглашаетесь с нашей
+            <a href="#" class="modal__note-link">политикой конфиденциальности</a>
+          </p>
+
+          <button class="modal__submit" type="submit">
+            Отправить
+            <img src="/src/assets/svg/goside.svg" alt="" />
+          </button>
+        </form>
+      </div>
+    </div>
 
     <script type="module" src="/src/js/main.js"></script>
   </body>
